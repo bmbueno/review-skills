@@ -1,4 +1,4 @@
-# claude-review-skills
+# review-skills
 
 Claude Code skills for reviewing pull requests:
 
@@ -12,8 +12,8 @@ Both read the shared rules in `skills/_review-common/` (`criteria.md`, `api.md`,
 Requires Windows PowerShell, `git` and the `gh` CLI (for the PR commands).
 
 ```powershell
-git clone https://github.com/bmbueno/claude-review-skills
-cd claude-review-skills
+git clone https://github.com/bmbueno/review-skills
+cd review-skills
 ./scripts/install.ps1
 ```
 

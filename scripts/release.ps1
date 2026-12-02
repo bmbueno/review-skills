@@ -4,13 +4,18 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^v\d+\.\d+\.\d+$')][string]$Version,
     [string]$Message = "release $Version"
 )
-$ErrorActionPreference = 'Stop'
+# No 'Stop': in Windows PowerShell 5.1 git warnings on stderr would abort the script.
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 
+function Invoke-Git {
+    git @args
+    if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') failed" }
+}
+
 if (git tag --list $Version) { throw "Tag $Version already exists." }
-git add -A
-if (git status --porcelain) { git commit -m $Message }
-git tag -a $Version -m $Message
-git push origin HEAD
-git push origin $Version
+Invoke-Git add -A
+if (git status --porcelain) { Invoke-Git commit -m $Message }
+Invoke-Git tag -a $Version -m $Message
+Invoke-Git push origin HEAD
+Invoke-Git push origin $Version
